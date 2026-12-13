@@ -808,6 +808,34 @@
         will-change: transform;
       }
 
+      .lp-addon-menu {
+        margin-top: 18px;
+        border-top: 1px solid #2a3346;
+        padding-top: 14px;
+      }
+      .lp-addon-menu h3 {
+        margin: 0;
+        font-size: 16px;
+      }
+      .lp-addon-menu h4 {
+        margin: 12px 0 4px;
+        font-size: 15px;
+      }
+      .lp-addon-menu h4 span {
+        color: #ff9a6a;
+      }
+      .lp-addon-menu ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 1.8em;
+        margin: 0;
+        padding-inline-start: 1.2em;
+        list-style-type: square;
+        color: #c3cee0;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
       @media (prefers-reduced-motion: reduce) {
         .reveal {
           opacity: 1 !important;
@@ -3028,6 +3056,21 @@
               >
             </div>
             <div style="font-size: 11px; color: #9fb4d6">※ご予約時にあわせてお申し込みください</div>
+            <section class="lp-addon-menu">
+              <h3>追加メニュー</h3>
+              <h4>各種ドリンク <span>＋350円</span></h4>
+              <ul>
+                <li>謎解きドリンク（レモンスカッシュ）</li>
+                <li>コーヒー</li>
+                <li>紅茶</li>
+              </ul>
+              <h4>デザート <span>＋550円</span></h4>
+              <ul>
+                <li>プリン</li>
+                <li>ワッフル</li>
+                <li>本日のケーキ</li>
+              </ul>
+            </section>
           </div>
           <a
             data-cta="price"
