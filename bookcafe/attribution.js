@@ -222,9 +222,9 @@ window.SAFARI_TRACK = {
       (function (el) {
         const ctaId = el.getAttribute("data-cta");
         const href = el.getAttribute("href") || "";
-        const isForm = href.indexOf("docs.google.com/forms") !== -1;
+        const isForm = href.split(/[?#]/, 1)[0] === cfg.formBaseUrl;
 
-        // フォームCTAはロード時にプレフィル付きURLへ書き換え
+        // HTMLの予約リンクにあるドリンクの初期値を残し、流入情報だけを加える。
         if (isForm) {
           const values = {
             source: cur.source,
@@ -234,17 +234,18 @@ window.SAFARI_TRACK = {
             cta: ctaId,
             landing_path: first.landing_path || location.pathname,
           };
-          let url = cfg.formBaseUrl + "?usp=pp_url";
+          const url = new URL(href);
+          url.searchParams.set("usp", "pp_url");
           const keys = ["source", "medium", "campaign", "ref", "cta", "landing_path"];
           for (let k = 0; k < keys.length; k++) {
             const key = keys[k];
             const entry = cfg.formEntries[key];
             const val = values[key];
             if (entry && val) {
-              url += "&" + entry + "=" + encodeURIComponent(val);
+              url.searchParams.set(entry, val);
             }
           }
-          el.setAttribute("href", url);
+          el.setAttribute("href", url.href);
         }
 
         el.addEventListener("click", function () {
